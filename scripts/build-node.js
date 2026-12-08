@@ -21,9 +21,19 @@ const dist = require("./node-dist");
 
 const maxSourcePathLength = 40;
 
+// The Rust standard library in node_crates.lib calls WaitOnAddress, WakeByAddressSingle and
+// WakeByAddressAll. With the Clang 19 of Visual Studio 2022 the link of mksnapshot fails on them
+// ("undefined symbol"), because node.js names only ntdll and userenv for its Rust part.
+// synchronization.lib has them; the linker takes further inputs from the LINK variable.
+function buildEnv() {
+    const env = { ...process.env };
+    env.LINK = [env.LINK, "synchronization.lib"].filter(Boolean).join(" ");
+    return env;
+}
+
 function run(cmd, args, cwd) {
     console.log(`[build:node] ${cmd} ${args.join(" ")}`);
-    const res = spawnSync(cmd, args, { cwd, stdio: "inherit", windowsHide: true });
+    const res = spawnSync(cmd, args, { cwd, stdio: "inherit", windowsHide: true, env: buildEnv() });
     if (res.error) throw res.error;
     if (res.status !== 0) throw new Error(`${cmd} failed with exit code ${res.status}`);
 }
