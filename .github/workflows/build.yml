@@ -1,0 +1,96 @@
+name: Build
+
+# Builds libnode.dll (once for each node.js version, then taken from the cache), the core and
+# the release archive, and runs both test suites.
+
+on:
+    push:
+        branches: [master, node-v26]
+    pull_request:
+    workflow_dispatch:
+
+env:
+    NODE_VERSION: v26.14.0
+
+jobs:
+    libnode:
+        name: libnode.dll
+        runs-on: windows-2022
+        timeout-minutes: 350
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Cache libnode
+              id: cache
+              uses: actions/cache@v4
+              with:
+                  path: |
+                      third_party/node-${{ env.NODE_VERSION }}/libnode.dll
+                      third_party/node-${{ env.NODE_VERSION }}/lib/libnode.lib
+                  key: libnode-${{ env.NODE_VERSION }}-win-x64-${{ hashFiles('scripts/build-node.js', 'scripts/node-dist.js') }}
+
+            - uses: actions/setup-node@v4
+              if: steps.cache.outputs.cache-hit != 'true'
+              with:
+                  node-version: 26
+
+            # The image has Visual Studio 2022 with the Clang tools, Python and Rust.
+            # A short source path: the build writes paths too long for Windows below a deep folder.
+            - name: Build node.js as a shared library
+              if: steps.cache.outputs.cache-hit != 'true'
+              run: node scripts/build-node.js --src C:\nb\node
+
+    core:
+        name: Core, tests and archive
+        needs: libnode
+        runs-on: windows-2022
+        timeout-minutes: 60
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 26
+
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.x"
+
+            - name: Restore libnode
+              uses: actions/cache/restore@v4
+              with:
+                  path: |
+                      third_party/node-${{ env.NODE_VERSION }}/libnode.dll
+                      third_party/node-${{ env.NODE_VERSION }}/lib/libnode.lib
+                  key: libnode-${{ env.NODE_VERSION }}-win-x64-${{ hashFiles('scripts/build-node.js', 'scripts/node-dist.js') }}
+                  fail-on-cache-miss: true
+
+            - run: npm ci
+
+            - name: Build the addon
+              run: npm run build
+
+            - name: Tests under a stock node.js
+              run: npm test
+
+            - name: Build the host
+              run: npm run build:host
+
+            - name: Tests inside the stand-in server
+              run: npm run test:host
+
+            - name: Build the release
+              run: npm run build:release
+
+            - name: Pack the archive
+              run: npm run package
+
+            - name: SHA-256 of the archive
+              shell: bash
+              run: sha256sum release/*.zip | tee -a "$GITHUB_STEP_SUMMARY"
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: bdsx-core
+                  path: release/*.zip
+                  if-no-files-found: error

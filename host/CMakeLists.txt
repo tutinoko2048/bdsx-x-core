@@ -7,14 +7,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 option(BDSX_RELEASE_BUILD "Build release bdsx_core.dll without test helpers or host diagnostics" OFF)
 
 set(ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
-set(NODE_DIR "${ROOT_DIR}/third_party/node-v22.12.0")
-set(NODE_INCLUDE_DIR "${NODE_DIR}/include")
-set(NODE_UV_INCLUDE_DIR "${NODE_DIR}/include/uv")
-set(NODE_V8_INCLUDE_DIR "${NODE_DIR}/include/v8")
+set(NODE_DIR "${ROOT_DIR}/third_party/node-v26.14.0")
+set(NODE_INCLUDE_DIR "${NODE_DIR}/include/node")
 set(NODE_LIB "${NODE_DIR}/lib/libnode.lib")
 
 if(NOT EXISTS "${NODE_LIB}")
-    message(FATAL_ERROR "Prebuilt libnode.lib not found at ${NODE_LIB}")
+    message(FATAL_ERROR "libnode.lib not found at ${NODE_LIB}: run npm run build:node")
 endif()
 
 # Generate import library for VCRUNTIME140_1_.dll so link.exe creates PE export forwarders.
@@ -92,11 +90,11 @@ target_include_directories(bdsx_core PRIVATE
     "${ROOT_DIR}/src"
     "${CMAKE_CURRENT_SOURCE_DIR}"
     "${NODE_INCLUDE_DIR}"
-    "${NODE_UV_INCLUDE_DIR}"
-    "${NODE_V8_INCLUDE_DIR}"
 )
+# /Zc:__cplusplus: MSVC reports 199711L otherwise, and the V8 headers of node.js 26 stop at
+# "C++20 or later required".
 target_compile_options(bdsx_core PRIVATE
-    /MD /O2 /W3 /utf-8 /EHsc /Zi
+    /MD /O2 /W3 /utf-8 /EHsc /Zi /Zc:__cplusplus
 )
 target_link_options(bdsx_core PRIVATE
     /DEBUG

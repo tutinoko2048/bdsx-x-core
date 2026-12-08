@@ -12,7 +12,7 @@ const buildHostDir = path.join(rootDir, isRelease ? "build-release" : "build-hos
 const releaseDir = path.join(buildHostDir, "Release");
 const runDir = path.join(buildHostDir, "run");
 const distDir = path.join(rootDir, isRelease ? "dist-release" : "dist");
-const nodeLibDir = path.join(rootDir, "third_party", "node-v22.12.0");
+const nodeLibDir = path.join(rootDir, "third_party", "node-v26.14.0");
 // compiled from ts/bdsx/installer/packsymbols.ts, a copy of the one in the bdsx-x project
 const packSymbolsPath = path.join(rootDir, "ts", "bdsx", "installer", "packsymbols.js");
 const logPrefix = isRelease ? "[build:release]" : "[build:host]";
@@ -106,7 +106,7 @@ async function main() {
 
     if (isRelease) {
         // Release build: separate build-release/ dir with BDSX_RELEASE_BUILD=ON
-        // (omits test_helpers.cpp and __hostDiagnostics; cgate.bdsxCoreVersion === "2.0.1").
+        // (omits test_helpers.cpp and __hostDiagnostics; cgate.bdsxCoreVersion === "3.0.0").
         const cacheFile = path.join(buildHostDir, "CMakeCache.txt");
         if (!fs.existsSync(cacheFile)) {
             run(
@@ -147,7 +147,7 @@ async function main() {
             stagedPaths.push(dst);
         }
 
-        const zipPath = path.join(distDir, "bdsx-core-2.0.1.zip");
+        const zipPath = path.join(distDir, "bdsx-core-3.0.0.zip");
         if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
         const psPaths = stagedPaths.map((p) => `'${p.replace(/'/g, "''")}'`).join(",");
         run(
@@ -157,7 +157,7 @@ async function main() {
                 "-Command",
                 `Compress-Archive -LiteralPath ${psPaths} -DestinationPath '${zipPath.replace(/'/g, "''")}' -Force`,
             ],
-            "package bdsx-core-2.0.1.zip",
+            "package bdsx-core-3.0.0.zip",
         );
 
         console.log(`${logPrefix} Release artifacts (size and SHA-256):`);
@@ -237,8 +237,8 @@ async function main() {
             "   (or copy C:\\Windows\\System32\\VCRUNTIME140_1.dll as VCRUNTIME140_1_.dll).",
             "2. Copy these 3 files next to bedrock_server.exe:",
             "   - VCRUNTIME140_1.dll  (pure-Win32 proxy DLL + main hook + export forwarders)",
-            "   - bdsx_core.dll       (Node-API core + Node v22.12.0 embedder)",
-            "   - libnode.dll         (prebuilt LiteLDev Node v22.12.0 shared library)",
+            "   - bdsx_core.dll       (Node-API core + Node v26.14.0 embedder)",
+            "   - libnode.dll         (Node v26.14.0 shared library built by npm run build:node)",
             "3. Ensure pdbcache.bin (generated for the target exe with main RVA) sits next to the exe.",
             "",
         ].join("\r\n"),

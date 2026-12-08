@@ -32,6 +32,13 @@ endp
 const callThunk = makefunc.js(helpers.call_thunk, int32_t, null, VoidPointer, int32_t);
 const echoRef = makefunc.js(helpers.echo_ref, makefunc.JsValueRef, null, makefunc.JsValueRef);
 
+// FinalizationRegistry callbacks never run once the registry itself is collected. V8 in Node 26
+// does not keep a local of an async function alive across an await when nothing uses it later,
+// so the round holds its registry until its last check.
+function keepAlive(value) {
+    return value;
+}
+
 function forceFullGc() {
     global.gc({ type: "minor" });
     global.gc({ type: "major" });
@@ -177,6 +184,7 @@ async function runRound(roundNum, count) {
         "pinnedObjectSlots must return to baseline after full release",
     );
     console.log(`[05-gc-stress] Round ${roundNum} stats:`, afterAllRelease);
+    keepAlive(registry);
     return afterAllRelease;
 }
 

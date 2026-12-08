@@ -54,7 +54,7 @@ console.log(
     `[t09-speed] Embedded Node ${process.version} inside standin_server.exe ` +
     `(cpus=${os.cpus().length}, gc=${typeof global.gc === "function"})`
 );
-assert.strictEqual(process.version, "v22.12.0");
+assert.strictEqual(process.version, "v26.14.0");
 
 const mem = new AllocatedPointer(64);
 mem.setInt32(123456, 0);

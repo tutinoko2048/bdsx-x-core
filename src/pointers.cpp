@@ -3162,6 +3162,9 @@ bool extract_bufferable(napi_env env, napi_value val, uint8_t** data_out, size_t
                 case napi_float64_array:
                 case napi_bigint64_array:
                 case napi_biguint64_array: elem_size = 8; break;
+#ifdef NODE_API_HAS_FLOAT16_ARRAY
+                case napi_float16_array: elem_size = 2; break;
+#endif
             }
             *data_out = static_cast<uint8_t*>(data);
             *len_out = elem_len * elem_size;
