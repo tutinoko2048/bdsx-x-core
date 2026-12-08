@@ -94,3 +94,58 @@ jobs:
                   name: bdsx-core
                   path: release/*.zip
                   if-no-files-found: error
+
+    # Publishes the libnode.dll of the cache as the release libnode-<node.js version>, once.
+    libnode-release:
+        name: Release libnode.dll
+        needs: libnode
+        if: github.event_name == 'push'
+        runs-on: windows-2022
+        permissions:
+            contents: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            TAG: libnode-v26.14.0
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Look for the release
+              id: existing
+              shell: bash
+              run: |
+                  if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+                      echo "found=true" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - name: Restore libnode
+              if: steps.existing.outputs.found != 'true'
+              uses: actions/cache/restore@v4
+              with:
+                  path: |
+                      third_party/node-${{ env.NODE_VERSION }}/libnode.dll
+                      third_party/node-${{ env.NODE_VERSION }}/lib/libnode.lib
+                  key: libnode-${{ env.NODE_VERSION }}-win-x64-${{ hashFiles('scripts/build-node.js', 'scripts/node-dist.js') }}
+                  fail-on-cache-miss: true
+
+            - name: Pack and publish
+              if: steps.existing.outputs.found != 'true'
+              shell: bash
+              run: |
+                  zip="libnode-${NODE_VERSION}-win-x64.zip"
+                  cd "third_party/node-${NODE_VERSION}"
+                  cp ../../release/notices/libnode-LICENSE.txt LICENSE.txt
+                  7z a -tzip "../../$zip" libnode.dll lib/libnode.lib LICENSE.txt
+                  {
+                      echo "node.js ${NODE_VERSION} as a shared library for Windows x64, built from the unchanged source of that tag (https://github.com/nodejs/node) by \`scripts/build-node.js\`: \`vcbuild.bat release x64 dll no-cctest openssl-no-asm\`, with ClangCL of Visual Studio 2022."
+                      echo
+                      echo "The headers are those of nodejs.org: https://nodejs.org/dist/${NODE_VERSION}/node-${NODE_VERSION}-headers.tar.gz"
+                      echo
+                      echo "SHA-256:"
+                      echo '```'
+                      sha256sum libnode.dll lib/libnode.lib
+                      (cd ../.. && sha256sum "$zip")
+                      echo '```'
+                  } > ../../notes.md
+                  cd ../..
+                  cat notes.md >> "$GITHUB_STEP_SUMMARY"
+                  gh release create "$TAG" "$zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "libnode ${NODE_VERSION} (Windows x64)" --notes-file notes.md

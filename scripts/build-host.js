@@ -106,7 +106,7 @@ async function main() {
 
     if (isRelease) {
         // Release build: separate build-release/ dir with BDSX_RELEASE_BUILD=ON
-        // (omits test_helpers.cpp and __hostDiagnostics; cgate.bdsxCoreVersion === "3.0.0").
+        // (omits test_helpers.cpp and __hostDiagnostics; cgate.bdsxCoreVersion === "2.0.1").
         const cacheFile = path.join(buildHostDir, "CMakeCache.txt");
         if (!fs.existsSync(cacheFile)) {
             run(
@@ -147,7 +147,7 @@ async function main() {
             stagedPaths.push(dst);
         }
 
-        const zipPath = path.join(distDir, "bdsx-core-3.0.0.zip");
+        const zipPath = path.join(distDir, "bdsx-core-2.0.1.zip");
         if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
         const psPaths = stagedPaths.map((p) => `'${p.replace(/'/g, "''")}'`).join(",");
         run(
@@ -157,7 +157,7 @@ async function main() {
                 "-Command",
                 `Compress-Archive -LiteralPath ${psPaths} -DestinationPath '${zipPath.replace(/'/g, "''")}' -Force`,
             ],
-            "package bdsx-core-3.0.0.zip",
+            "package bdsx-core-2.0.1.zip",
         );
 
         console.log(`${logPrefix} Release artifacts (size and SHA-256):`);

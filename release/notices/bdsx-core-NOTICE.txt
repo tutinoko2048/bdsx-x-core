@@ -1,4 +1,4 @@
-BDSX core 3.0.0 (V8)
+BDSX core 2.0.1 (V8)
 ====================
 
 This archive holds the native part of bdsx-x (https://github.com/TAKUANf/bdsx-x): BDSX for

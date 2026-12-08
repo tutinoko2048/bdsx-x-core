@@ -220,7 +220,7 @@ napi_status init_cgate(napi_env env, napi_value exports, AddonState* /*state*/) 
 
     napi_value ver = nullptr;
 #if defined(BDSX_RELEASE_BUILD)
-    napi_create_string_utf8(env, "3.0.0", NAPI_AUTO_LENGTH, &ver);
+    napi_create_string_utf8(env, "2.0.1", NAPI_AUTO_LENGTH, &ver);
 #elif defined(BDSX_HOST_BUILD)
     napi_create_string_utf8(env, "2.0.0-v8-phase2a", NAPI_AUTO_LENGTH, &ver);
 #else
