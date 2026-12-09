@@ -1,6 +1,6 @@
 "use strict";
 
-// Prepares third_party/node-v26.14.0 for the host build:
+// Prepares third_party/node-v26.15.0 for the host build:
 //   include/node/   the headers archive of nodejs.org, checked against its SHA-256
 //   lib/libnode.lib and libnode.dll   built from source by build-node.js (npm run build:node)
 //
@@ -67,7 +67,7 @@ async function fetchHeaders() {
     if (actual !== dist.headers.sha256) {
         throw new Error(`${archive} is not the expected file\nSHA-256 expected: ${dist.headers.sha256}\nSHA-256 received: ${actual}`);
     }
-    // The archive holds node-v26.14.0/include/node/...
+    // The archive holds node-v26.15.0/include/node/...
     const tar = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe");
     const res = spawnSync(tar, ["-xzf", archive, "-C", dist.targetDir, "--strip-components=1", `node-${dist.nodeVersion}/include`], {
         stdio: "inherit",

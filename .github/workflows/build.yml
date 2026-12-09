@@ -10,7 +10,7 @@ on:
     workflow_dispatch:
 
 env:
-    NODE_VERSION: v26.14.0
+    NODE_VERSION: v26.15.0
 
 jobs:
     libnode:
@@ -105,7 +105,7 @@ jobs:
             contents: write
         env:
             GH_TOKEN: ${{ github.token }}
-            TAG: libnode-v26.14.0
+            TAG: libnode-v26.15.0
         steps:
             - uses: actions/checkout@v4
 

@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 option(BDSX_RELEASE_BUILD "Build release bdsx_core.dll without test helpers or host diagnostics" OFF)
 
 set(ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
-set(NODE_DIR "${ROOT_DIR}/third_party/node-v26.14.0")
+set(NODE_DIR "${ROOT_DIR}/third_party/node-v26.15.0")
 set(NODE_INCLUDE_DIR "${NODE_DIR}/include/node")
 set(NODE_LIB "${NODE_DIR}/lib/libnode.lib")
 

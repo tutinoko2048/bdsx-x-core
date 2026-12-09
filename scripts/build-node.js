@@ -1,7 +1,7 @@
 "use strict";
 
-// Builds node.js v26.14.0 as a shared library from its source and puts libnode.dll and
-// lib/libnode.lib into third_party/node-v26.14.0. nodejs.org publishes no such library for Windows.
+// Builds node.js v26.15.0 as a shared library from its source and puts libnode.dll and
+// lib/libnode.lib into third_party/node-v26.15.0. nodejs.org publishes no such library for Windows.
 //
 //   node scripts/build-node.js [--src <dir>] [vcbuild options...]
 //

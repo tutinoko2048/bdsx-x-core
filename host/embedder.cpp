@@ -1,5 +1,5 @@
 // The ONLY translation unit in the entire repository that includes <node.h> and <v8.h>.
-// Owns Node v26.14.0 initialization, linked-binding registration of bdsx_core_init,
+// Owns Node v26.15.0 initialization, linked-binding registration of bdsx_core_init,
 // the non-reentrant libuv event loop driver, cgate.nodeLoop / cgate.nodeLoopOnce,
 // and clean teardown.
 

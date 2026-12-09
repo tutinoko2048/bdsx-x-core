@@ -11,8 +11,8 @@ const { PdbCacheReader } = require("../pdbcache");
 
 console.log("[t01-start] Verifying Node version, linked binding, bedrock_server_exe, and forwarded exports...");
 
-// 1. Node version must be v26.14.0
-assert.strictEqual(process.version, "v26.14.0", `Expected v26.14.0, got ${process.version}`);
+// 1. Node version must be v26.15.0
+assert.strictEqual(process.version, "v26.15.0", `Expected v26.15.0, got ${process.version}`);
 
 // 2. process._linkedBinding("bdsx_core") works and matches core.ts export
 const linked = process._linkedBinding("bdsx_core");

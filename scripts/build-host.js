@@ -12,7 +12,7 @@ const buildHostDir = path.join(rootDir, isRelease ? "build-release" : "build-hos
 const releaseDir = path.join(buildHostDir, "Release");
 const runDir = path.join(buildHostDir, "run");
 const distDir = path.join(rootDir, isRelease ? "dist-release" : "dist");
-const nodeLibDir = path.join(rootDir, "third_party", "node-v26.14.0");
+const nodeLibDir = path.join(rootDir, "third_party", "node-v26.15.0");
 // compiled from ts/bdsx/installer/packsymbols.ts, a copy of the one in the bdsx-x project
 const packSymbolsPath = path.join(rootDir, "ts", "bdsx", "installer", "packsymbols.js");
 const logPrefix = isRelease ? "[build:release]" : "[build:host]";
@@ -237,8 +237,8 @@ async function main() {
             "   (or copy C:\\Windows\\System32\\VCRUNTIME140_1.dll as VCRUNTIME140_1_.dll).",
             "2. Copy these 3 files next to bedrock_server.exe:",
             "   - VCRUNTIME140_1.dll  (pure-Win32 proxy DLL + main hook + export forwarders)",
-            "   - bdsx_core.dll       (Node-API core + Node v26.14.0 embedder)",
-            "   - libnode.dll         (Node v26.14.0 shared library built by npm run build:node)",
+            "   - bdsx_core.dll       (Node-API core + Node v26.15.0 embedder)",
+            "   - libnode.dll         (Node v26.15.0 shared library built by npm run build:node)",
             "3. Ensure pdbcache.bin (generated for the target exe with main RVA) sits next to the exe.",
             "",
         ].join("\r\n"),

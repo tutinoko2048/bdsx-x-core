@@ -10,7 +10,7 @@ VCRUNTIME140_1.dll   Loaded by the server in place of the Visual C++ runtime of 
                      It starts bdsx_core.dll and passes the runtime's own functions on to
                      VCRUNTIME140_1_.dll.
 bdsx_core.dll        The BDSX core: pointers, native calls, hooks and the embedded Node.js.
-libnode.dll          Node.js v26.14.0 with V8, as a shared library.
+libnode.dll          Node.js v26.15.0 with V8, as a shared library.
 
 One more file is needed and is NOT in this archive: VCRUNTIME140_1_.dll, which is the
 Visual C++ runtime vcruntime140_1.dll under another name. A bdsx-x project has it in its
@@ -33,5 +33,5 @@ bdsx_core.dll, VCRUNTIME140_1.dll
 libnode.dll
     Node.js and the software it bundles (V8, libuv, OpenSSL, ICU and others),
     see libnode-LICENSE.txt.
-    Built from the unchanged source of Node.js v26.14.0 (https://github.com/nodejs/node,
-    tag v26.14.0) as a shared library: vcbuild.bat release x64 dll no-cctest openssl-no-asm.
+    Built from the unchanged source of Node.js v26.15.0 (https://github.com/nodejs/node,
+    tag v26.15.0) as a shared library: vcbuild.bat release x64 dll no-cctest openssl-no-asm.

@@ -10,7 +10,7 @@ It is a rewrite of [bdsx-core](https://github.com/bdsx/bdsx-core) by karikera, w
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `VCRUNTIME140_1.dll` | A small DLL without a C runtime that the server loads in place of the Visual C++ runtime of that name. It redirects `main` to `bdsx_core.dll` and forwards the runtime's own functions. |
 | `bdsx_core.dll`      | The core: pointer objects, calls between JavaScript and native code, hooks, structured exception handling, and the embedded node.js.                                                    |
-| `libnode.dll`        | node.js v26.14.0 as a shared library, built from the unchanged source of that tag by `npm run build:node`. nodejs.org publishes no such library for Windows.                          |
+| `libnode.dll`        | node.js v26.15.0 as a shared library, built from the unchanged source of that tag by `npm run build:node`. nodejs.org publishes no such library for Windows.                          |
 | `bdsx_core.node`     | The same core as an addon for a stock node.js 26, for the tests that need no server.                                                                                                    |
 
 The three DLLs are released as `bdsx-core-<version>.zip`. The bdsx-x installer downloads that archive and checks its SHA-256.
@@ -45,14 +45,14 @@ b
 ode
 ```
 
-clones node.js v26.14.0 into the folder given (keep its path short: the build writes paths too long for Windows below a deep folder), builds it as a shared library with `vcbuild.bat release x64 dll no-cctest openssl-no-asm`, and puts `libnode.dll` and `lib/libnode.lib` into `third_party/node-v26.14.0/`. It takes about an hour and some 20 GB, once. OpenSSL is built without its assembly, so NASM is not needed.
+clones node.js v26.15.0 into the folder given (keep its path short: the build writes paths too long for Windows below a deep folder), builds it as a shared library with `vcbuild.bat release x64 dll no-cctest openssl-no-asm`, and puts `libnode.dll` and `lib/libnode.lib` into `third_party/node-v26.15.0/`. It takes about an hour and some 20 GB, once. OpenSSL is built without its assembly, so NASM is not needed.
 
 ```bat
 npm run build:host
 npm run test:host
 ```
 
-builds the DLLs and the stand-in server and runs the suites in `test-host/`. The first build downloads the headers of node.js v26.14.0 from nodejs.org (about 10 MB) into `third_party/` and checks them against the SHA-256 in `scripts/node-dist.js`. The host tests take about twelve minutes; they start one process at a time inside a Windows job with a memory limit (`tools/jobrun.py`).
+builds the DLLs and the stand-in server and runs the suites in `test-host/`. The first build downloads the headers of node.js v26.15.0 from nodejs.org (about 10 MB) into `third_party/` and checks them against the SHA-256 in `scripts/node-dist.js`. The host tests take about twelve minutes; they start one process at a time inside a Windows job with a memory limit (`tools/jobrun.py`).
 
 ```bat
 npm run build:release
